@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gooedong002-rgb.github.io/sitemap.xml
