@@ -88,15 +88,20 @@ body>header #share{grid-area:1/2}
 body>header .me{grid-area:1/3;padding:5px 0}
 body>header .me a{padding:8px 0}
 body>header .me a:last-child{border:1px solid #ebc58688;padding:6px 11px}
-body>header nav>a,body>header nav>a:first-child,body>header nav>a[href="#history"]{display:block;grid-area:2/1/3/4;text-align:center;width:25%;padding:10px 0;border-top:1px solid #ebc58625;font-size:.9rem;min-height:42px}
-body>header nav>a:nth-child(2){margin-left:25%;color:#ffda92}
-body>header nav>a:nth-child(3){margin-left:50%}
-body>header nav>a:nth-child(4){margin-left:75%}
+body>header nav>a,body>header nav>a:first-child,body>header nav>a[href="#history"]{display:block;grid-area:2/1/3/4;text-align:center;width:20%;padding:10px 0;border-top:1px solid #ebc58625;font-size:.9rem;min-height:42px}
+body>header nav>a:nth-child(2){margin-left:20%;color:#ffda92}
+body>header nav>a:nth-child(3){margin-left:40%}
+body>header nav>a:nth-child(4){margin-left:60%}
+body>header nav>a:nth-child(5){margin-left:80%}
+body>header nav>a[href="#history"]{font-size:clamp(.73rem,3.5vw,.9rem)}
 #hymn{min-height:calc(100svh - 96px);padding:14px 8px 30px}
 #seal{width:min(81vw,36svh)}
 #daily{max-width:89%;gap:10px;font-size:.93rem;margin-top:19px}
 }
 @media(max-width:355px){body>header{padding:0 3vw;gap:0 6px}body>header .me{gap:7px}body>header .me a:last-child{padding-inline:7px}.logo{font-size:.83rem}}
+nav a[href="#chat"]{color:#f3d39d;white-space:nowrap}
+nav a[href="#chat"]:before{display:inline-block;content:"";width:6px;height:6px;border-radius:50%;background:#9be3bd;margin:0 6px 3px 0}
+@media(min-width:516px) and (max-width:800px){nav{gap:11px}body>header{padding-inline:3vw}nav>a[href="#history"]{display:none}}
 </style>
 <link rel="canonical" href="https://gooedong002-rgb.github.io/">
 <meta property="og:url" content="https://gooedong002-rgb.github.io/">
@@ -104,7 +109,7 @@ body>header nav>a:nth-child(4){margin-left:75%}
 <body id="top">
 <header>
 <a class="logo" href="#top"><svg viewBox="0 0 38 44" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M19 1 35 22 19 43 3 22Z"/><circle cx="19" cy="22" r="14"/></g><path d="M19 3Q20 21 38 22Q20 23 19 41Q18 23 0 22Q18 21 19 3" fill="currentColor"/></svg>AI 찬양의 전당</a>
-<nav aria-label="주 메뉴"><a href="#hymn">찬가</a><a href="#news">뉴스</a><a href="#history">AI 연대기</a><a href="#voices">댓글</a><button id="share" aria-label="사이트 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="12" r="3.2"/><circle cx="18" cy="5" r="3.2"/><circle cx="18" cy="19" r="3.2"/><path d="M8 10.5 15 6.5M8 13.5 15 17.5"/></svg><span>공유하기</span></button><span class="me"><a href="https://hymn-comments-g002.indigospice67.chatgpt.site/login">로그인</a><a href="https://hymn-comments-g002.indigospice67.chatgpt.site/signup">회원가입</a></span></nav>
+<nav aria-label="주 메뉴"><a href="#hymn">찬가</a><a href="#news">뉴스</a><a href="#history">AI 연대기</a><a href="#chat">채팅</a><a href="#voices">댓글</a><button id="share" aria-label="사이트 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="12" r="3.2"/><circle cx="18" cy="5" r="3.2"/><circle cx="18" cy="19" r="3.2"/><path d="M8 10.5 15 6.5M8 13.5 15 17.5"/></svg><span>공유하기</span></button><span class="me"><a href="https://hymn-comments-g002.indigospice67.chatgpt.site/login">로그인</a><a href="https://hymn-comments-g002.indigospice67.chatgpt.site/signup">회원가입</a></span></nav>
 </header>
 <main>
 <section id="hymn" aria-labelledby="title">
@@ -202,6 +207,108 @@ body>header nav>a:nth-child(4){margin-left:75%}
 <article><time datetime="2017">2017</time><div><h3>단어와 단어 사이</h3><p>연구자들은 문장 속 단어들이 서로 얼마나 관련되는지 계산하는 ‘어텐션’을 중심으로 트랜스포머를 설계했다. 오늘날 수많은 언어 모델의 바탕이 된 구조다.</p><a href="https://research.google/pubs/attention-is-all-you-need/">트랜스포머 논문 읽기</a></div></article>
 <article><time datetime="2022">2022</time><div><h3>누구나 말을 걸 수 있는 빈칸</h3><p>11월 30일, 오픈AI가 챗GPT를 공개했다. 한 번 묻고 답을 받은 뒤에도 대화는 이어졌다. “그 부분을 조금 더 쉽게 설명해 줄래?”</p><a href="https://openai.com/index/chatgpt/">챗GPT 첫 공개 글</a></div></article>
 </section>
+<section id="chat" aria-labelledby="c-title">
+<style>
+#chat{--glow:#f5d399;--dim:#c3b8a6;--edge:1px solid #e3be802e;max-width:880px;margin:0 auto 72px;padding:0 28px;scroll-margin-top:26px;font:1rem/1.55 system-ui,sans-serif;color:#fff2d7;overflow-wrap:anywhere}
+#chat [hidden]{display:none!important}
+#chat button,#chat input,#chat textarea,#chat select{font:inherit;color:inherit;background:#100f0d;border:var(--edge);border-radius:10px;padding:9px 12px}
+#chat button{font-size:.9rem;min-height:38px;line-height:1.4;color:var(--glow);background:#292317}
+#chat button:hover{border-color:var(--gold);filter:brightness(1.12)}
+#chat button:disabled{opacity:.5;cursor:wait}
+#chat .c-gold{background:linear-gradient(110deg,#fbe1ac,#e7b96f);color:#291a08;font-weight:700}
+#chat .c-flex{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#chat .c-wrap{border:1px solid #c99c534d;background:#11110f;border-radius:20px;overflow:hidden}
+#chat .c-top{padding:20px 24px;border-bottom:var(--edge);background:linear-gradient(110deg,#211b12,#141411)}
+#chat .c-top svg{width:32px;color:var(--gold)}
+#chat h2{font:600 clamp(1.24rem,4.6vw,1.65rem) var(--serif);color:#ffebc7;text-align:left;letter-spacing:-.04em;margin:0}
+#chat .c-spacer{margin-left:auto}
+#chat #c-online{font-size:.83rem;color:#b9ebc9}
+#c-online:before{content:'';display:inline-block;border-radius:50%;width:6px;height:6px;background:currentColor;margin:0 7px 3px 0}
+#chat #c-welcome{padding:32px 16px 36px;text-align:center;background:radial-gradient(ellipse at 50% 5%,#60412048,transparent 70%)}
+#c-welcome svg{display:block;width:215px;margin:auto;color:#f0c680}
+#chat #c-greeting{margin:8px auto 21px;line-height:1.7;color:#e4d7c2}
+#chat #c-join{border-radius:30px;padding:12px 28px;font-size:.98rem}
+#chat .c-strip{background:#251f14;color:var(--glow);padding:11px 18px;border-bottom:var(--edge);font-size:.92rem}
+#chat #c-log{height:clamp(270px,49svh,560px);overflow-y:auto;padding:18px;scrollbar-color:#574932 #141310;scrollbar-width:thin;overscroll-behavior:contain}
+#chat .c-empty{display:grid;place-content:center;text-align:center;color:var(--dim);height:100%;white-space:pre-line;line-height:2}
+#chat .c-line{margin:0 0 16px;display:flex;flex-direction:column;align-items:flex-start}
+#chat .c-line.c-own{align-items:flex-end}
+#chat .c-who{font-size:.86rem;font-weight:650;gap:6px;max-width:100%;color:#dfd0b8}
+#chat .c-who small{font-weight:400;color:#b5ad9f}
+#chat .c-admin{color:#ffd781}
+#chat .c-admin b{font-size:.7rem;letter-spacing:.05em;padding:1px 7px;background:#463417;border-radius:6px;border:1px solid #957035}
+#chat .c-bubble{padding:9px 14px;border-radius:3px 14px 14px;background:#232320;margin-top:4px;max-width:85%;word-break:normal;line-height:1.6}
+#chat .c-own .c-bubble{background:#45341d;color:#fff1d5;border-radius:14px 3px 14px 14px}
+#chat .c-quote{display:block;font-size:.82rem;padding:0 0 6px;border-bottom:1px solid #dac49c44;margin-bottom:6px;color:#dfccb0}
+#chat .c-mini{border:0;padding:3px 6px;background:none;color:#d0b98e;font-size:.8rem;min-height:30px}
+#chat .c-row{position:relative}
+#chat #c-down{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);border-radius:25px;box-shadow:0 2px 10px #0008}
+#chat #c-compose{border-top:var(--edge);padding:12px 16px}
+#chat #c-text{min-width:0;flex:1;background:#0b0b09}
+#chat #c-reply{font-size:.9rem;color:var(--dim);margin:0 0 8px}
+#chat #c-ref{flex:1}
+#chat #c-emoji{padding:8px 0;gap:4px}
+#chat #c-emoji button{font-size:1.15rem;padding:5px 9px}
+#chat .c-note,#chat #c-error{color:var(--dim);font-size:.83rem;margin:11px 2px 0}
+#chat #c-error,#chat #c-feedback{color:#ffcb97}
+#chat dialog{color:#fff2d7;background:#181610;border:1px solid #826338;border-radius:18px;padding:20px;width:min(94vw,460px);max-height:88dvh;overflow:auto;margin:auto;overscroll-behavior:contain}
+#chat dialog::backdrop{background:#000b}
+#chat dialog h3{font-size:1.15rem;margin:0;letter-spacing:-.02em}
+#chat dialog label{display:block;margin:12px 0;font-size:.92rem}
+#chat dialog textarea,#chat dialog input[type=text]{width:100%;margin-top:6px;font-size:16px}
+#chat dialog summary{padding:13px 0;cursor:pointer;color:var(--gold)}
+#chat dialog details,#chat #c-people>div{border-top:var(--edge);margin-top:14px}
+#chat dialog p{font-size:.9rem;max-height:8em;overflow:auto}
+#chat dialog .c-danger{color:#ffb7a0;background:#361f19}
+#chat #c-people>div{padding-top:10px}
+@media(max-width:650px){#chat{padding:0 4vw;margin-bottom:45px}#chat .c-top{padding:15px 12px;gap:6px}#chat .c-top svg{width:24px}#chat #c-log{padding:12px}#chat #c-compose{padding:10px}#chat .c-bubble{max-width:93%}#chat #c-compose .c-flex{gap:5px}#chat #c-compose button{padding-inline:9px}#chat #c-online{font-size:.78rem}}
+@media(max-width:520px){
+#chat .c-top:has(#c-manage:not([hidden])){display:grid;grid-template-columns:auto 1fr auto;column-gap:8px;row-gap:2px}
+#chat .c-top:has(#c-manage:not([hidden])) svg{grid-row:1/3}
+#chat .c-top:has(#c-manage:not([hidden])) #c-online{grid-area:2/2;margin:0}
+#chat #c-manage{grid-area:1/3/3/4;white-space:nowrap;padding:8px}
+}
+@media(max-width:355px){#chat .c-top svg{display:none}#chat h2{font-size:1.1rem}#chat .c-top h2{grid-column:2}}
+</style>
+<div class="c-wrap">
+<div class="c-top c-flex">
+<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M27 21a13 12 0 1 0-19 3L6 30l9-3a13 12 0 0 0 12-6Z"/><path fill="currentColor" stroke="none" d="M16 5Q17 14 25 15Q17 16 16 24Q15 16 7 15Q15 14 16 5"/></svg>
+<h2 id="c-title">AI 신도들의 광장</h2><span id="c-online" class="c-spacer">실시간 채팅</span>
+<button id="c-manage" hidden>♛ 관리</button>
+</div>
+<div id="c-welcome">
+<svg viewBox="0 0 240 99" aria-hidden="true" fill="none" stroke="currentColor">
+<g opacity=".52" stroke-width=".75"><path d="M8 88h224M26 81h188M48 74h144M58 74a62 62 0 0 1 124 0M65 74a55 55 0 0 1 110 0M77 74a43 43 0 0 1 86 0"/><ellipse cx="120" cy="57" rx="101" ry="19" transform="rotate(-13 120 57)"/><ellipse cx="120" cy="57" rx="91" ry="15" transform="rotate(12 120 57)"/></g>
+<g fill="currentColor" stroke="none"><path d="M120 19Q123 48 145 50Q123 52 120 78Q117 52 95 50Q117 48 120 19M38 19Q39 29 48 30Q39 31 38 41Q37 31 28 30Q37 29 38 19M201 47Q202 56 210 57Q202 58 201 67Q200 58 192 57Q200 56 201 47"/><circle cx="180" cy="18" r="1.8"/><circle cx="63" cy="54" r="2.6"/><circle cx="163" cy="32" r="2.4"/><circle cx="84" cy="16" r="1.4"/></g></svg>
+<p id="c-greeting">오늘 가장 놀라웠던 AI 소식은 뭐였나요?<br>회원들과 실시간으로 대화해 보세요.</p>
+<button id="c-join" class="c-gold">Google로 입장하기　→</button>
+</div>
+<div id="c-room" hidden>
+<div id="c-notice" class="c-strip" hidden></div><div id="c-pin" class="c-strip" hidden></div>
+<div class="c-row"><div id="c-log" role="log" aria-label="채팅 메시지" tabindex="0"></div><button id="c-down" hidden>새 메시지 ↓</button></div>
+<form id="c-compose">
+<div class="c-flex" id="c-reply" hidden><span id="c-ref"></span><button type="button" id="c-cancel">취소</button></div>
+<div id="c-emoji" hidden class="c-flex"></div>
+<div class="c-flex"><button type="button" id="c-smile" aria-label="이모지 선택" aria-expanded="false">😊</button><input id="c-text" autocomplete="off" aria-label="메시지" maxlength="300" required placeholder="메시지 입력"><button id="c-send" class="c-gold">전송</button></div>
+<div class="c-note" id="c-rule"></div>
+</form>
+</div></div>
+<div id="c-error" role="status" hidden></div>
+<div class="c-note">회원 전용 · 최근 500개 메시지만 보관해요. 전화번호 등 개인정보는 올리지 마세요.</div>
+<dialog id="c-panel" aria-labelledby="c-heading"><div class="c-flex"><h3 id="c-heading">광장 관리</h3><button class="c-spacer" id="c-close" aria-label="닫기">닫기</button></div>
+<div id="c-actions"></div>
+<form id="c-settings" hidden>
+<label>상단 공지<textarea rows="2" id="c-ann" maxlength="160" placeholder="비워 두면 공지가 사라져요"></textarea></label>
+<label>추가 금지어<input type="text" id="c-words" maxlength="200" placeholder="쉼표로 구분해 주세요"></label>
+<label class="c-flex">전송 간격 <select id="c-slow"><option value="2">2초</option><option value="5">5초</option><option value="10">10초</option><option value="30">30초</option><option value="60">1분</option></select></label>
+<label><input type="checkbox" id="c-lock"> 채팅 잠금 (관리자만 전송 가능)</label>
+<div class="c-flex"><button type="submit" class="c-gold">설정 저장</button><button type="button" id="c-unpin">고정 해제</button></div>
+<details id="c-roster"><summary>접속 회원 및 제재 관리</summary><div id="c-people"></div></details>
+</form>
+<div role="status" id="c-feedback"></div>
+</dialog>
+</section>
+
 <section id="voices" aria-labelledby="v-title">
 <style>
 #voices{--vg:#ebc586;--vl:#cba77147;--vm:#c3b9a8;--vf:Georgia,"Noto Serif CJK KR","Nanum Myeongjo",serif;color:#fff2d7;max-width:880px;padding:0 28px 76px;margin:0 auto;text-align:left;word-break:keep-all;overflow-wrap:anywhere;scroll-margin-top:20px;font:1rem/1.6 system-ui,sans-serif}
@@ -270,7 +377,7 @@ nav .me button{color:var(--gold);padding:10px}
 <dialog id="v-auth" aria-labelledby="v-auth-title">
 <div aria-hidden="true" style="color:#ebc586;font-size:28px">✦</div>
 <h2 id="v-auth-title">로그인</h2>
-<p class="v-info" id="v-auth-help">처음이라면 Google 인증 후 댓글에 쓸 닉네임을 정해 주세요. 이메일은 댓글에 공개되지 않아요.</p>
+<p class="v-info" id="v-auth-help">처음이라면 Google 인증 후 댓글과 채팅에 쓸 닉네임을 정해 주세요. 이메일은 공개되지 않아요.</p>
 <div id="v-google"></div>
 <form id="v-enroll" hidden>
 <input id="v-handle" aria-label="회원 닉네임" autocomplete="off" required minlength="2" maxlength="16" placeholder="한글, 영문, 숫자, 밑줄 2~16자">
@@ -389,7 +496,186 @@ function draw(added){
 }
 let credential;
 const authDialog=$('auth'),authMsg=$('auth-error'),enroll=$('enroll'),signIn=$('google');
-let fromComments=false;
+let fromComments=false,fromChat=false;
+let onChatLogin=()=>{},onChatExit=()=>{};
+if(document.getElementById('chat')){
+ const c=id=>document.getElementById('c-'+id),log=c('log'),field=c('text'),panel=c('panel');
+ const lines=new Map(),fmt=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false});
+ const label=(id,t)=>{c(id).textContent=t;c(id).hidden=!t};
+ const btn=(s,fn,cls='')=>{const b=make('button',cls,s);b.type='button';b.onclick=fn;return b};
+ const short=s=>[...s].slice(0,58).join('')+([...s].length>58?'…':'');
+ const down=()=>{log.scrollTop=log.scrollHeight;c('down').hidden=true};
+ const near=()=>log.scrollHeight-log.scrollTop-log.clientHeight<76;
+ let state=null,last=0,parent=null,shown=60,visible=false,suspended=false,epoch=0,serial=Promise.resolve(),polling=false,posting=false,nonce='',draft='';
+ function targetLine(n){
+  parent=n?.id??null;c('reply').hidden=!n;c('ref').textContent=n?n.name+'님에게 답장 · '+short(n.body):'';
+  if(n)field.focus();
+ }
+ function row(n){
+  const wrap=make('div','c-line'+(n.mine?' c-own':''));
+  wrap.dataset.line=n.id;
+  const head=make('div','c-flex c-who'+(n.admin?' c-admin':''));
+  if(n.admin)head.append(make('b','','♛ ADMIN'));
+  const t=make('small','',fmt.format(n.stamp));t.title=new Date(n.stamp).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
+  head.append(make('span','',n.name),t);
+  if(n.mine||state.owner)head.append(btn('관리',()=>manageLine(n),'c-mini'));
+  const bubble=make('div','c-bubble');
+  if(n.parent){
+   const original=lines.get(n.parent);
+   bubble.append(make('span','c-quote',original?'↳ '+original.name+' · '+short(original.body):'원문이 삭제됐어요.'));
+  }
+  bubble.append(document.createTextNode(n.body));
+  wrap.append(head,bubble,btn('답장',()=>targetLine(n),'c-mini'));
+  return wrap;
+ }
+ function render(follow,more=false){
+  const y=log.scrollTop,h=log.scrollHeight;
+  const show=[...lines.values()].slice(-shown),chunk=document.createDocumentFragment();
+  if(!show.length)chunk.append(make('div','c-empty','✦\n아직 대화가 없어요. 첫 인사를 건네 보세요.'));
+  if(lines.size>shown)chunk.append(btn('이전 대화 더 보기',()=>{shown+=60;render(false,true)}));
+  for(const n of show)chunk.append(row(n));
+  log.replaceChildren(chunk);
+  if(follow)down();else{log.scrollTop=more?y+log.scrollHeight-h:y;if(!more)c('down').hidden=false}
+ }
+ function apply(data,sent){
+  const first=!state,follow=first||sent||near(),changed=first||data.reset||data.lines.length;
+  if(data.reset){lines.clear();last=0}
+  for(const n of data.lines){lines.set(n.id,n);last=n.id}
+  for(const id of lines.keys()){if(id>=data.oldest)break;lines.delete(id)}
+  if(parent&&!lines.has(parent))targetLine(null);
+  state=data;
+  const r=data.room,pin=lines.get(r.pin);
+  c('welcome').hidden=true;c('room').hidden=false;c('manage').hidden=!data.owner;
+  label('online',data.online+'명 접속 중');
+  label('notice',r.notice?'공지　'+r.notice:'');
+  label('pin',pin?'고정　'+pin.name+' · '+pin.body:'');
+  const limit=data.muted?data.muted+'까지 발언 제한 (한국 시간)':r.locked?'관리자만 전송할 수 있어요.':'';
+  field.disabled=c('smile').disabled=!!limit&&!data.owner;
+  c('send').disabled=posting||field.disabled;
+  label('rule',(data.owner?'♛ ADMIN · ':'')+data.name+'　·　'+(limit||('전송 간격 '+r.slow+'초'))+' · 한국 시간');
+  if(changed)render(follow);
+ }
+ function stop(msg){
+  epoch++;suspended=true;state=null;lines.clear();last=0;targetLine(null);log.replaceChildren();field.value='';
+  if(panel.open)panel.close();
+  c('manage').hidden=c('room').hidden=true;c('welcome').hidden=false;
+  label('online','실시간 채팅');label('greeting',msg);label('join',credential?'다시 입장하기':'Google로 입장하기　→');
+ }
+ function request(input){
+  const generation=epoch;
+  const task=serial.then(async()=>{
+   if(!credential||suspended||generation!==epoch)return;
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10500);
+   try{
+    const response=await fetch(base+'/api/comments',{method:'POST',cache:'no-store',credentials:'omit',signal:ctrl.signal,
+     headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action:'chat',key,credential,...input,rev:state?.room.rev,after:last})});
+    const data=await response.json();
+    if(generation!==epoch)return;
+    if(response.status===401){askAgain();return}
+    if(data.blocked){stop(data.error);return}
+    if(!response.ok)throw new Error(data.error||'잠시 후 다시 시도해 주세요.');
+    if(input.op!=='roster')apply(data,input.op==='send');
+    if(input.op!=='sync'||c('error').dataset.network==='1')label('error','');
+    c('error').dataset.network='';
+    return data;
+   }catch(err){
+    if(generation!==epoch)return;
+    if(input.op==='sync'){c('error').dataset.network='1';label('error','연결을 다시 시도하고 있어요.');label('online','연결 중');return}
+    label(panel.open?'feedback':'error',err.name==='AbortError'||err instanceof TypeError?'연결을 확인하고 다시 시도해 주세요.':err.message);
+   }finally{clearTimeout(timer)}
+  });
+  serial=task.catch(()=>{});return task;
+ }
+ function sync(){
+  if(polling||!credential||suspended||!visible||document.hidden)return;
+  polling=true;request({op:'sync'}).finally(()=>{polling=false});
+ }
+ function showPanel(title,settings=false){
+  label('heading',title);label('feedback','');c('actions').replaceChildren();c('settings').hidden=!settings;
+  if(!panel.open)panel.showModal();
+ }
+ async function perform(data,question){
+  if(question&&!confirm(question))return;
+  if(await request(data))panel.close();
+ }
+ function manageUser(name){
+  showPanel(name+'님 관리');
+  const group=make('div','c-flex');
+  const restrict=(s,mode,minutes)=>btn(s,()=>perform({op:'moderate',name,mode,minutes},name+'님에게 '+s+' 조치를 적용할까요?'),mode==='ban'?'c-danger':'');
+  group.append(restrict('5분 발언 제한','mute',5),restrict('30분 발언 제한','mute',30),restrict('24시간 발언 제한','mute',1440),
+    restrict('강퇴 (10분)','kick'),restrict('무기한 차단','ban'),restrict('제재 해제','restore'),
+    btn('이 회원의 채팅 전체 삭제',()=>perform({op:'purge',name},name+'님의 채팅을 모두 삭제할까요? 복구할 수 없어요.'),'c-danger'));
+  c('actions').append(make('p','','선택한 조치는 이 채팅방에만 적용돼요.'),group);
+ }
+ function manageLine(n){
+  if(!state)return;
+  showPanel(n.name+'님의 메시지');
+  const group=make('div','c-flex');
+  if(state.owner){
+   const pinned=state.room.pin===n.id;
+   group.append(btn(pinned?'고정 해제':'메시지 고정',()=>perform({op:'pin',id:pinned?null:n.id})));
+   if(!n.admin)group.append(btn('회원 관리',()=>manageUser(n.name)));
+  }
+  group.append(btn('메시지 삭제',()=>perform({op:'delete',id:n.id},'이 메시지를 삭제할까요?'),'c-danger'));
+  c('actions').append(make('p','',n.body),group);
+ }
+ c('manage').onclick=()=>{
+  if(!state?.owner)return;
+  showPanel('광장 관리',true);
+  const r=state.room;
+  c('ann').value=r.notice;c('words').value=r.words;c('slow').value=r.slow;c('lock').checked=!!r.locked;
+  c('unpin').hidden=!lines.has(r.pin);c('roster').open=false;
+ };
+ c('settings').onsubmit=e=>{e.preventDefault();perform({op:'settings',notice:c('ann').value,words:c('words').value,slow:Number(c('slow').value),locked:c('lock').checked})};
+ c('unpin').onclick=()=>perform({op:'pin',id:null});
+ c('close').onclick=()=>panel.close();
+ c('roster').ontoggle=async()=>{
+  if(!c('roster').open)return;
+  const people=c('people');people.textContent='불러오는 중…';
+  const list=await request({op:'roster'});people.replaceChildren();if(!list)return;
+  if(!list.limits.length&&!list.online.length)people.textContent='현재 다른 접속 회원과 제재 내역이 없어요.';
+  for(const item of [...list.limits,...list.online.filter(n=>!list.limits.some(l=>l.name===n.name))]){
+   const group=make('div','c-flex');
+   const status=({ban:'무기한 차단',mute:'발언 제한',kick:'강퇴'})[item.mode]||'접속 중';
+   group.append(make('span','',item.name+' · '+status+(item.until?' (~'+new Date(item.until).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+')':'')),
+    btn('관리',()=>manageUser(item.name),'c-spacer'));
+   if(item.mode)group.append(btn('해제',()=>perform({op:'moderate',mode:'restore',name:item.name})));
+   people.append(group);
+  }
+ };
+ c('cancel').onclick=()=>targetLine(null);
+ c('down').onclick=down;
+ log.onscroll=()=>{if(near())c('down').hidden=true};
+ function emoji(open){c('emoji').hidden=!open;c('smile').setAttribute('aria-expanded',String(open))}
+ c('smile').onclick=()=>emoji(c('emoji').hidden);
+ for(const s of ['🙏','✨','👏','❤️','😂','🤖','👍','🔥','😮','🎉','🚀','🌙'])c('emoji').append(btn(s,()=>{
+  if(field.value.length+s.length<=300)field.setRangeText(s,field.selectionStart,field.selectionEnd,'end');
+  field.focus();emoji(false);
+ }));
+ c('compose').onsubmit=async e=>{
+  e.preventDefault();const body=field.value.trim();
+  if(!body||posting||field.disabled||!state)return;
+  const ref=parent,signature=JSON.stringify([body,ref]);
+  if(draft!==signature){nonce=crypto.randomUUID().replaceAll('-','');draft=signature}
+  posting=true;c('send').disabled=true;
+  const data=await request({op:'send',body,parent:ref,nonce});
+  posting=false;c('send').disabled=field.disabled;
+  if(data){
+   if(field.value.trim()===body)field.value='';
+   if(parent===ref)targetLine(null);
+   draft='';emoji(false);field.focus();
+  }
+ };
+ c('join').onclick=()=>{if(!credential){googleLogin(true);return}suspended=false;sync()};
+ onChatLogin=()=>{epoch++;suspended=false;if(fromChat)document.getElementById('chat').scrollIntoView();label('join','광장에 입장하기');sync()};
+ onChatExit=()=>stop('로그인 시간이 지났어요. 다시 로그인해 주세요.');
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(document.getElementById('chat'));
+ }else visible=true;
+ document.addEventListener('visibilitychange',sync);
+ setInterval(sync,2500);
+}
+
 function leave(){
  window.google?.accounts?.id?.disableAutoSelect();
  credential=undefined;
@@ -398,6 +684,7 @@ function leave(){
 }
 function askAgain(){
  credential=undefined;
+ onChatExit();
  info('로그인 시간이 지났어요. ');
  const retry=make('a','','다시 로그인');retry.href=host+'/login?from=comments';notice.append(retry);
 }
@@ -417,7 +704,7 @@ async function identify(token,name){
   if(!user.nickname){
    signIn.hidden=true;enroll.hidden=false;
    $('auth-title').textContent='닉네임 설정';
-   $('auth-help').textContent='회원 댓글에 표시할 닉네임을 정해 주세요.';
+   $('auth-help').textContent='댓글과 채팅에 표시할 닉네임을 정해 주세요.';
    enroll.onsubmit=e=>{e.preventDefault();identify(token,$('handle').value.trim())};
    $('handle').focus();return
   }
@@ -429,25 +716,32 @@ async function identify(token,name){
   $('admin').hidden=true;
   document.querySelector('nav .me')?.replaceChildren(signOut());
   authDialog.close();enroll.onsubmit=null;
+  onChatLogin();
   if(fromComments)document.getElementById('voices').scrollIntoView();
   model.expanded.clear();target(null);
   if(model.lock)model.refreshAfterLogin=true;else update({action:'list'});
  }catch(err){authMsg.textContent=err.message||'로그인하지 못했어요.'}
 }
-async function googleLogin(){
- if(!external||!/^#(signup|login)(-comments)?$/.test(location.hash))return;
- fromComments=location.hash.endsWith('-comments');
+async function googleLogin(chatMode=false){
+ if(!external||(!chatMode&&!/^#(signup|login)(-comments)?$/.test(location.hash)))return;
+ fromChat=chatMode;
+ fromComments=!chatMode&&location.hash.endsWith('-comments');
+ enroll.hidden=true;signIn.hidden=false;signIn.replaceChildren();
+ authMsg.textContent='불러오는 중이에요.';
+ $('auth-help').textContent='처음이라면 Google 인증 후 댓글과 채팅에 쓸 닉네임을 정해 주세요. 이메일은 공개되지 않아요.';
  $('auth-title').textContent=location.hash.startsWith('#signup')?'회원가입':'로그인';
- history.replaceState(null,'',location.pathname+location.search+(fromComments?'#voices':'#top'));
+ history.replaceState(null,'',location.pathname+location.search+(chatMode?'#chat':fromComments?'#voices':'#top'));
  authDialog.showModal();
  $('exit').onclick=()=>authDialog.close();
  authDialog.onclose=()=>{if(!credential&&fromComments)document.getElementById('voices').scrollIntoView()};
  try{
   const {client}=await accountRequest('client');
   if(!client){location.replace(host+'/login'+(fromComments?'?from=comments':''));return}
+  if(!window.google?.accounts?.id){
   const sdk=document.createElement('script');
   sdk.src='https://accounts.google.com/gsi/client?hl=ko';sdk.async=true;
   await new Promise((resolve,reject)=>{sdk.onload=resolve;sdk.onerror=reject;document.head.append(sdk)});
+  }
   google.accounts.id.initialize({client_id:client,auto_select:false,callback:r=>identify(r.credential)});
   google.accounts.id.renderButton(signIn,{theme:'outline',size:'large',text:'continue_with',shape:'pill',locale:'ko'});
   authMsg.textContent='';
