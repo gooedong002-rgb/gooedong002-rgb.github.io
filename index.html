@@ -250,8 +250,29 @@ html.in-chat{overflow:hidden}
 #chat .c-line.c-own{align-items:flex-end}
 #chat .c-who{font-size:.86rem;font-weight:650;gap:6px;max-width:100%;color:#dfd0b8}
 #chat .c-who small{font-weight:400;color:#b5ad9f}
-#chat .c-admin{color:#ffd781}
-#chat .c-admin b{font-size:.7rem;letter-spacing:.05em;padding:1px 7px;background:#463417;border-radius:6px;border:1px solid #957035}
+#chat .c-prism{
+ --rainbow:linear-gradient(105deg,#ff82aa,#ffbf75,#fff497,#83ffbb,#76efff,#a7a5ff,#f59aff,#ff82aa);
+ position:relative;display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:3px 13px 3px 9px;
+ border:1.5px solid transparent;border-radius:9px 15px 9px 15px;vertical-align:middle;
+ background:linear-gradient(105deg,#261938,#111424 55%,#21142c) padding-box,var(--rainbow) border-box;
+ background-size:100% 100%,200% 100%;box-shadow:-3px 0 11px #ff78ae27,3px 0 12px #79dfff26,inset 0 0 7px #c5a2ff24;
+ animation:c-border 5s linear infinite;
+}
+#chat .c-prism b{color:#ffe29b;font:750 .67rem/1.2 system-ui;letter-spacing:.06em;white-space:nowrap;text-shadow:0 0 7px #ffbb5999}
+#chat .c-spectrum{color:#ffde9a;font:850 1rem/1.45 system-ui;letter-spacing:.02em}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ #chat .c-spectrum{background:var(--rainbow);background-size:200% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:c-rainbow 3.8s linear infinite}
+}
+#chat .c-prism:before,#chat .c-prism:after{content:'';position:absolute;width:13px;height:13px;background:#fff9e6;clip-path:polygon(50% 0,60% 39%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 39%);top:-6px;right:2px;animation:c-sparkle 2.6s ease-in-out infinite;pointer-events:none}
+#chat .c-prism:before{top:auto;right:auto;left:1px;bottom:-4px;width:9px;height:9px;background:#bcfaff;animation-delay:-1.3s}
+#chat #c-rule{display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap}
+#chat #c-rule .c-prism{padding-block:1px}
+#chat #c-rule .c-spectrum{font-size:.87rem}
+@keyframes c-rainbow{to{background-position:200% 0}}
+@keyframes c-border{to{background-position:0 0,-200% 0}}
+@keyframes c-sparkle{0%,100%{opacity:.48;transform:scale(.58) rotate(0deg)}50%{opacity:1;transform:scale(1.17) rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){#chat .c-prism,#chat .c-spectrum,#chat .c-prism:before,#chat .c-prism:after{animation:none}}
+@media(forced-colors:active){#chat .c-spectrum{color:CanvasText}#chat .c-prism{border-color:CanvasText}}
 #chat .c-bubble{padding:9px 14px;border-radius:3px 14px 14px;background:#232320;margin-top:4px;max-width:85%;word-break:normal;line-height:1.6}
 #chat .c-own .c-bubble{background:#45341d;color:#fff1d5;border-radius:14px 3px 14px 14px}
 #chat .c-quote{display:block;font-size:.82rem;padding:0 0 6px;border-bottom:1px solid #dac49c44;margin-bottom:6px;color:#dfccb0}
@@ -342,6 +363,7 @@ html.in-chat{overflow:hidden}
 <dialog id="c-panel" aria-labelledby="c-heading"><div class="c-flex"><h3 id="c-heading">광장 관리</h3><button class="c-spacer" id="c-close" aria-label="닫기">닫기</button></div>
 <div id="c-actions"></div>
 <form id="c-settings" hidden>
+<p><strong>/청소</strong>를 채팅창에 입력하면 전체 삭제 확인창이 열려요.</p>
 <label>상단 공지<textarea rows="2" id="c-ann" maxlength="160" placeholder="비워 두면 공지가 사라져요"></textarea></label>
 <label>추가 금지어<input type="text" id="c-words" maxlength="200" placeholder="쉼표로 구분해 주세요"></label>
 <label class="c-flex">전송 간격 <select id="c-slow"><option value="2">2초</option><option value="5">5초</option><option value="10">10초</option><option value="30">30초</option><option value="60">1분</option></select></label>
@@ -555,13 +577,17 @@ if(document.getElementById('chat')){
   parent=n?.id??null;c('reply').hidden=!n;c('ref').textContent=n?n.name+'님에게 답장 · '+short(n.body):'';
   if(n)field.focus();
  }
+ function ownerName(text){
+  const frame=make('span','c-prism');
+  frame.append(make('b','','♛ ADMIN'),make('span','c-spectrum',text));
+  return frame;
+ }
  function row(n){
   const wrap=make('div','c-line'+(n.mine?' c-own':''));
   wrap.dataset.line=n.id;
   const head=make('div','c-flex c-who'+(n.admin?' c-admin':''));
-  if(n.admin)head.append(make('b','','♛ ADMIN'));
   const t=make('small','',fmt.format(n.stamp));t.title=new Date(n.stamp).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
-  head.append(make('span','',n.name),t);
+  head.append(n.admin?ownerName(n.name):make('span','',n.name),t);
   if(n.mine||state.owner)head.append(btn('관리',()=>manageLine(n),'c-mini'));
   const bubble=make('div','c-bubble');
   if(n.parent){
@@ -587,6 +613,7 @@ if(document.getElementById('chat')){
   for(const n of data.lines){lines.set(n.id,n);last=n.id}
   for(const id of lines.keys()){if(id>=data.oldest)break;lines.delete(id)}
   if(parent&&!lines.has(parent))targetLine(null);
+  if(panel.open&&panel.dataset.line&&!lines.has(Number(panel.dataset.line)))panel.close();
   state=data;
   const r=data.room,pin=lines.get(r.pin);
   c('welcome').hidden=true;c('room').hidden=false;c('manage').hidden=!data.owner;
@@ -596,8 +623,13 @@ if(document.getElementById('chat')){
   const limit=data.muted?data.muted+'까지 발언 제한 (한국 시간)':r.locked?'관리자만 전송할 수 있어요.':'';
   field.disabled=c('smile').disabled=!!limit&&!data.owner;
   c('send').disabled=posting||field.disabled;
-  label('rule',(data.owner?'♛ ADMIN · ':'')+data.name+'　·　'+(limit||('전송 간격 '+r.slow+'초'))+' · 한국 시간');
-  if(changed)render(follow);
+  const rule=c('rule'),detail=limit||('전송 간격 '+r.slow+'초');
+  const key=JSON.stringify([data.name,data.owner,detail]);
+  if(rule.dataset.key!==key){
+   rule.dataset.key=key;
+   rule.replaceChildren(data.owner?ownerName(data.name):make('span','',data.name),make('span','',detail+' · 한국 시간'));
+  }
+  if(changed)render(follow||!lines.size);
  }
  function stop(msg){
   epoch++;suspended=true;state=null;lines.clear();last=0;targetLine(null);log.replaceChildren();field.value='';
@@ -635,6 +667,7 @@ if(document.getElementById('chat')){
   polling=true;request({op:'sync'}).finally(()=>{polling=false});
  }
  function showPanel(title,settings=false){
+  delete panel.dataset.line;
   label('heading',title);label('feedback','');c('actions').replaceChildren();c('settings').hidden=!settings;
   if(!panel.open)panel.showModal();
  }
@@ -654,6 +687,7 @@ if(document.getElementById('chat')){
  function manageLine(n){
   if(!state)return;
   showPanel(n.name+'님의 메시지');
+  panel.dataset.line=n.id;
   const group=make('div','c-flex');
   if(state.owner){
    const pinned=state.room.pin===n.id;
@@ -696,9 +730,32 @@ if(document.getElementById('chat')){
   if(field.value.length+s.length<=300)field.setRangeText(s,field.selectionStart,field.selectionEnd,'end');
   field.focus();emoji(false);
  }));
+ function clearCommand(){
+  field.value='';emoji(false);
+  if(!state?.owner){label('error','/청소는 관리자만 사용할 수 있어요.');return}
+  if(!lines.size){label('error','이미 채팅방이 비어 있어요.');return}
+  const expectedRev=state.room.rev;
+  showPanel('채팅을 모두 비울까요?');
+  const group=make('div','c-flex'),cancel=btn('취소',()=>panel.close());
+  const clear=btn('채팅 전체 삭제',async()=>{
+   if(clear.disabled)return;
+   clear.disabled=true;cancel.disabled=true;
+   const result=await request({op:'clear',confirmed:true,expectedRev});
+   if(result){
+    if(clear.isConnected)panel.close();
+    label('error','모든 참여자의 채팅 기록을 비웠어요.');
+    setTimeout(()=>{if(c('error').textContent==='모든 참여자의 채팅 기록을 비웠어요.')label('error','')},3000);
+   }else{clear.disabled=false;cancel.disabled=false}
+  },'c-danger');
+  group.append(cancel,clear);
+  c('actions').append(make('p','','모든 참여자의 채팅과 고정 메시지가 삭제돼요. 복구할 수 없어요.'),
+   make('p','','공지, 댓글, 회원 제재는 그대로 유지돼요.'),group);
+  cancel.focus();
+ }
  c('compose').onsubmit=async e=>{
   e.preventDefault();const body=field.value.trim();
   if(!body||posting||field.disabled||!state)return;
+  if(body==='/청소'){clearCommand();return}
   const ref=parent,signature=JSON.stringify([body,ref]);
   if(draft!==signature){nonce=crypto.randomUUID().replaceAll('-','');draft=signature}
   posting=true;c('send').disabled=true;
