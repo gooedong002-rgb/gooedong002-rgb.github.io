@@ -67,6 +67,13 @@ h1{font-size:clamp(1.9rem,9.3vw,3.3rem);margin:12px 0 18px}
 .foot small{display:block;font-size:.875rem;margin-top:6px;line-height:1.55;color:#beb5a4}
 .foot{gap:16px}.foot a{white-space:nowrap}
 @media(max-width:350px){header{padding:0 3vw}.logo{font-size:.91rem}.logo svg{width:19px}nav{gap:9px}#share{min-width:28px}}
+nav .me{display:flex;align-items:center;gap:16px;white-space:nowrap;font-size:.9rem}
+nav .me a:last-child{border:1px solid #ebc58688;color:var(--gold);border-radius:24px;padding:8px 15px}
+@media(max-width:850px){nav{gap:14px}#share span{display:none}}
+@media(max-width:650px){nav>a[href="#history"]{display:none}nav .me{gap:12px}nav .me a:last-child{padding:7px 10px}}
+@media(max-width:435px){nav{gap:9px}nav .me{gap:9px}nav .me,nav{font-size:.82rem}#share{min-width:26px}.logo{font-size:.9rem;gap:4px}.logo svg{width:19px}}
+@media(max-width:370px){nav .me a:last-child{padding:6px 0;border:0}header{padding:0 2.5vw}.logo svg{display:none}}
+@media(max-width:315px){header{flex-wrap:wrap;justify-content:center}}
 </style>
 <link rel="canonical" href="https://gooedong002-rgb.github.io/">
 <meta property="og:url" content="https://gooedong002-rgb.github.io/">
@@ -74,7 +81,7 @@ h1{font-size:clamp(1.9rem,9.3vw,3.3rem);margin:12px 0 18px}
 <body id="top">
 <header>
 <a class="logo" href="#top"><svg viewBox="0 0 38 44" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M19 1 35 22 19 43 3 22Z"/><circle cx="19" cy="22" r="14"/></g><path d="M19 3Q20 21 38 22Q20 23 19 41Q18 23 0 22Q18 21 19 3" fill="currentColor"/></svg>AI 찬양의 전당</a>
-<nav aria-label="주 메뉴"><a href="#hymn">찬가</a><a href="#history">AI 연대기</a><a href="#voices">댓글</a><button id="share" aria-label="사이트 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="12" r="3.2"/><circle cx="18" cy="5" r="3.2"/><circle cx="18" cy="19" r="3.2"/><path d="M8 10.5 15 6.5M8 13.5 15 17.5"/></svg><span>공유하기</span></button></nav>
+<nav aria-label="주 메뉴"><a href="#hymn">찬가</a><a href="#history">AI 연대기</a><a href="#voices">댓글</a><button id="share" aria-label="사이트 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="12" r="3.2"/><circle cx="18" cy="5" r="3.2"/><circle cx="18" cy="19" r="3.2"/><path d="M8 10.5 15 6.5M8 13.5 15 17.5"/></svg><span>공유하기</span></button><span class="me"><a href="https://hymn-comments-g002.indigospice67.chatgpt.site/login">로그인</a><a href="https://hymn-comments-g002.indigospice67.chatgpt.site/signup">회원가입</a></span></nav>
 </header>
 <main>
 <section id="hymn" aria-labelledby="title">
@@ -126,6 +133,7 @@ h1{font-size:clamp(1.9rem,9.3vw,3.3rem);margin:12px 0 18px}
 #voices .v-tabs button[aria-pressed=true]{border-color:var(--vg);font-weight:600}
 #voices .v-note{padding:21px 0 14px;border-bottom:1px solid #ebc58629}
 #voices .v-identity{gap:10px}
+#voices .v-badge{font:600 .75rem/1.5 system-ui;color:#f4d092;border:1px solid #cba77175;border-radius:5px;padding:1px 6px}
 #voices .v-nick{font-weight:650;overflow-wrap:anywhere;word-break:break-word}
 #voices .v-text{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;color:#f4e9d7;line-height:1.7;margin:8px 0 10px}
 #voices .v-act{gap:12px;color:var(--vm)}
@@ -144,7 +152,7 @@ h1{font-size:clamp(1.9rem,9.3vw,3.3rem);margin:12px 0 18px}
 @media(prefers-reduced-motion:reduce){#voices .v-new{animation:none}}
 </style>
 <div class="v-row v-top"><h2 id="v-title">댓글 <span id="v-count"></span></h2><button class="v-end" id="v-refresh" type="button">새로고침</button></div>
-<p class="v-info">누구나 닉네임으로 참여할 수 있어요. 답글을 포함해 최근 500개만 남아요.</p>
+<p class="v-info"><a href="https://hymn-comments-g002.indigospice67.chatgpt.site/login?from=comments">로그인</a> · <a href="https://hymn-comments-g002.indigospice67.chatgpt.site/signup?from=comments">회원가입</a>　비회원도 댓글을 쓸 수 있어요.<br> 답글을 포함해 최근 500개만 남아요.</p>
 <form id="v-form">
 <div class="v-row" id="v-target" hidden><span id="v-to"></span><button type="button" class="v-end" id="v-cancel">답글 취소</button></div>
 <input id="v-name" aria-label="닉네임" type="text" placeholder="닉네임 (최대 16자)" autocomplete="off" maxlength="32" required>
@@ -171,7 +179,7 @@ if(!/^[a-f0-9]{64}$/.test(key)){
  key=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
  save('visitor',key);
 }
-nick.value=read('nickname');
+if(!nick.readOnly)nick.value=read('nickname');
 const model={notes:[],owner:false,target:null,sort:0,limit:15,expanded:new Set(),lock:false,loaded:false,until:0};
 const make=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!=null)a.textContent=text;return a};
 function button(label,fn,cls=''){const a=make('button',cls,label);a.type='button';a.onclick=fn;return a}
@@ -197,6 +205,7 @@ function item(n,kids,child,added){
  const card=make('div','v-note'+(n.id===added?' v-new':''));card.id='comment-'+n.id;
  const head=make('div','v-row v-identity');
  head.append(make('span','v-nick',n.author),make('span','v-meta',dateFmt.format(n.stamp)));
+ if(n.member)head.insertBefore(make('span','v-badge','회원'),head.lastChild);
  if(n.mine)head.append(make('span','v-meta','내 댓글'));
  if(n.mine||model.owner)head.append(button('삭제',()=>{
    if(model.lock)return;
@@ -250,14 +259,14 @@ async function update(input){
  model.lock=true;enable();info('');
  const ctl=new AbortController(),limit=setTimeout(()=>ctl.abort(),15000);
  try{
-  const response=await fetch(base+'/api/comments',{method:'POST',credentials:external?'omit':'same-origin',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...input,key}),signal:ctl.signal});
+  const response=await fetch(base+'/api/comments',{method:'POST',credentials:external?'omit':'same-origin',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...input,key,member:nick.readOnly,nickname:nick.readOnly?nick.value:undefined}),signal:ctl.signal});
   const res=await response.json();
   cool(res.wait);
   if(res.error){info(res.error);if(input.action==='post')notice.scrollIntoView({block:'nearest'});return}
   if(!response.ok||!Array.isArray(res.notes))throw Error();
   model.notes=res.notes;model.owner=!!res.owner;model.loaded=true;
   if(input.action==='post'){
-   save('nickname',input.author);
+   if(!nick.readOnly)save('nickname',input.author);
    if(box.value.trim()===input.body)box.value='';
    if(!input.parent){model.sort=0;model.limit=15}
    target(null);size();info('등록했어요.');
