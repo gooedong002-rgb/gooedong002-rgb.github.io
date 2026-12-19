@@ -133,6 +133,11 @@ nav .me a:last-child{border:1px solid #ebc58688;color:var(--gold);border-radius:
 #voices .v-tabs button[aria-pressed=true]{border-color:var(--vg);font-weight:600}
 #voices .v-note{padding:21px 0 14px;border-bottom:1px solid #ebc58629}
 #voices .v-identity{gap:10px}
+#voices .v-crown{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(115deg,#bb8028,#ffe7a4 35%,#fff5cd 51%,#edc16c 74%,#c89237);border:1px solid #ffda91;box-shadow:0 2px 16px #d4993221,inset 0 1px 0 #fff7dd99;color:#352207;font:800 11px/1.35 system-ui;letter-spacing:.105em;padding:3px 8px;border-radius:6px;vertical-align:middle}
+#voices .v-crown::before{content:"";background:currentColor;display:block;width:15px;height:12px;clip-path:polygon(0 10%,28% 44%,50% 0,72% 44%,100% 10%,87% 78%,13% 78%,13% 87%,87% 87%,87% 100%,13% 100%,13% 78%)}
+#voices .v-royal{position:relative;background:linear-gradient(103deg,#bd852019,transparent 76%);padding:20px 14px 12px 18px;box-shadow:inset 3px 0 #d6a95d;border-radius:4px}
+#voices .v-royal .v-nick{color:#ffe5a7}
+#voices .v-mod{color:#ffb8a6;font-size:.86rem}
 #voices .v-badge{font:600 .75rem/1.5 system-ui;color:#f4d092;border:1px solid #cba77175;border-radius:5px;padding:1px 6px}
 #voices .v-nick{font-weight:650;overflow-wrap:anywhere;word-break:break-word}
 #voices .v-text{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;color:#f4e9d7;line-height:1.7;margin:8px 0 10px}
@@ -150,9 +155,30 @@ nav .me a:last-child{border:1px solid #ebc58688;color:var(--gold);border-radius:
 @keyframes v-flash{from{background:#eaba582d}to{background:transparent}}
 @media(max-width:650px){#voices{padding:0 6vw 54px}#voices .v-act{gap:9px}#voices #v-form{padding:13px 14px 12px}#voices .v-votes button{padding:5px 9px}#voices .v-info{line-height:1.7}#voices .v-top{padding-top:28px}#voices .v-branch{padding-left:12px;margin-left:4px}}
 @media(prefers-reduced-motion:reduce){#voices .v-new{animation:none}}
+#voices dialog{color:#fff2d7;background:radial-gradient(ellipse at top,#322511,#14120e 68%);width:min(92vw,375px);padding:26px 22px;text-align:center;border:1px solid #cba77175;border-radius:20px;margin:auto}
+#voices dialog::backdrop{background:#000c}
+#voices dialog h2{color:#ffe6b4;font:600 1.8rem var(--vf);margin:6px 0 12px}
+#voices #v-google{display:flex;justify-content:center;min-height:44px;margin-top:24px}
+#voices #v-handle{border:1px solid #cba77180;border-radius:10px;padding:10px 12px}
+#voices #v-enroll button{color:#241807;background:#ebc586;padding:9px 18px;border-radius:25px;margin:15px auto}
+#voices #v-auth-error{font-size:.91rem;color:#ffcd9e}
+#voices #v-exit{font-size:.93rem;color:#d5c9b5;padding:8px 20px}
+nav .me button{color:var(--gold);padding:10px}
 </style>
+<dialog id="v-auth" aria-labelledby="v-auth-title">
+<div aria-hidden="true" style="color:#ebc586;font-size:28px">✦</div>
+<h2 id="v-auth-title">로그인</h2>
+<p class="v-info" id="v-auth-help">처음이라면 Google 인증 후 댓글에 쓸 닉네임을 정해 주세요. 이메일은 댓글에 공개되지 않아요.</p>
+<div id="v-google"></div>
+<form id="v-enroll" hidden>
+<input id="v-handle" aria-label="회원 닉네임" autocomplete="off" required minlength="2" maxlength="16" placeholder="한글, 영문, 숫자, 밑줄 2~16자">
+<button type="submit">회원가입 완료</button>
+</form>
+<div role="status" id="v-auth-error">불러오는 중이에요.</div>
+<button id="v-exit" type="button">닫기</button>
+</dialog>
 <div class="v-row v-top"><h2 id="v-title">댓글 <span id="v-count"></span></h2><button class="v-end" id="v-refresh" type="button">새로고침</button></div>
-<p class="v-info"><a href="https://hymn-comments-g002.indigospice67.chatgpt.site/login?from=comments">로그인</a> · <a href="https://hymn-comments-g002.indigospice67.chatgpt.site/signup?from=comments">회원가입</a>　비회원도 댓글을 쓸 수 있어요.<br> 답글을 포함해 최근 500개만 남아요.</p>
+<p class="v-info"><span id="v-account"><a href="https://hymn-comments-g002.indigospice67.chatgpt.site/login?from=comments">로그인</a> · <a href="https://hymn-comments-g002.indigospice67.chatgpt.site/signup?from=comments">회원가입</a>　비회원도 댓글을 쓸 수 있어요.<br></span> 답글을 포함해 최근 500개만 남아요.</p>
 <form id="v-form">
 <div class="v-row" id="v-target" hidden><span id="v-to"></span><button type="button" class="v-end" id="v-cancel">답글 취소</button></div>
 <input id="v-name" aria-label="닉네임" type="text" placeholder="닉네임 (최대 16자)" autocomplete="off" maxlength="32" required>
@@ -205,12 +231,17 @@ function item(n,kids,child,added){
  const card=make('div','v-note'+(n.id===added?' v-new':''));card.id='comment-'+n.id;
  const head=make('div','v-row v-identity');
  head.append(make('span','v-nick',n.author),make('span','v-meta',dateFmt.format(n.stamp)));
- if(n.member)head.insertBefore(make('span','v-badge','회원'),head.lastChild);
+ if(n.admin===1){
+  card.classList.add('v-royal');
+  const seal=make('span','v-crown','ADMIN');seal.title='전당 관리자';
+  head.insertBefore(seal,head.lastChild)
+ }else if(n.member)head.insertBefore(make('span','v-badge','회원'),head.lastChild);
  if(n.mine)head.append(make('span','v-meta','내 댓글'));
- if(n.mine||model.owner)head.append(button('삭제',()=>{
+ const moderate=model.owner&&!n.mine;
+ if(n.mine||model.owner)head.append(button(moderate?'관리자 삭제':'삭제',()=>{
    if(model.lock)return;
-   if(confirm('이 '+(child?'답글':'댓글')+'을 삭제할까요?'+(kids.length?' 작성된 답글은 남습니다.':'')))update({action:'remove',id:n.id});
- },'v-end'));
+   if(confirm((moderate?n.author+'님의 ':'이 ')+(child?'답글':'댓글')+'을 삭제할까요?'+(kids.length?' 작성된 답글은 남습니다.':'')))update({action:'remove',id:n.id});
+ },moderate?'v-end v-mod':'v-end'));
  if(!child&&n.parent)card.append(make('div','v-meta','원댓글 삭제됨'));
  card.append(head,make('p','v-text',n.body));
  const row=make('div','v-row v-act');
@@ -254,13 +285,80 @@ function draw(added){
  list.replaceChildren(fragment);
  if(added)document.getElementById('comment-'+added)?.scrollIntoView({block:'nearest'});
 }
+let credential;
+const authDialog=$('auth'),authMsg=$('auth-error'),enroll=$('enroll'),signIn=$('google');
+let fromComments=false;
+function leave(){
+ window.google?.accounts?.id?.disableAutoSelect();
+ credential=undefined;
+ location.replace(location.pathname+location.search+'#voices');
+ location.reload()
+}
+function askAgain(){
+ credential=undefined;
+ info('로그인 시간이 지났어요. ');
+ const retry=make('a','','다시 로그인');retry.href=host+'/login?from=comments';notice.append(retry);
+}
+async function accountRequest(action,token,nickname){
+ const response=await fetch(host+'/api/comments',{method:'POST',cache:'no-store',credentials:'omit',
+  headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,key,credential:token,nickname})});
+ const result=await response.json();
+ if(!response.ok)throw Error(result.error||'인증을 확인해 주세요.');
+ return result
+}
+async function identify(token,name){
+ authMsg.textContent='인증을 확인하고 있어요.';
+ try{
+  const user=await accountRequest(name?'enroll':'identify',token,name);
+  if(!authDialog.open)return;
+  authMsg.textContent='';
+  if(!user.nickname){
+   signIn.hidden=true;enroll.hidden=false;
+   $('auth-title').textContent='닉네임 설정';
+   $('auth-help').textContent='회원 댓글에 표시할 닉네임을 정해 주세요.';
+   enroll.onsubmit=e=>{e.preventDefault();identify(token,$('handle').value.trim())};
+   $('handle').focus();return
+  }
+  credential=token;
+  nick.value=user.nickname;nick.readOnly=true;
+  const signOut=()=>button('로그아웃',leave);
+  const tag=make('span',user.owner?'v-crown':'v-badge',user.owner?'ADMIN':'회원');
+  $('account').replaceChildren(tag,' '+user.nickname+'님 ',signOut(),make('br'));
+  $('admin').hidden=true;
+  document.querySelector('nav .me')?.replaceChildren(signOut());
+  authDialog.close();enroll.onsubmit=null;
+  if(fromComments)document.getElementById('voices').scrollIntoView();
+  model.expanded.clear();target(null);
+  if(model.lock)model.refreshAfterLogin=true;else update({action:'list'});
+ }catch(err){authMsg.textContent=err.message||'로그인하지 못했어요.'}
+}
+async function googleLogin(){
+ if(!external||!/^#(signup|login)(-comments)?$/.test(location.hash))return;
+ fromComments=location.hash.endsWith('-comments');
+ $('auth-title').textContent=location.hash.startsWith('#signup')?'회원가입':'로그인';
+ history.replaceState(null,'',location.pathname+location.search+(fromComments?'#voices':'#top'));
+ authDialog.showModal();
+ $('exit').onclick=()=>authDialog.close();
+ authDialog.onclose=()=>{if(!credential&&fromComments)document.getElementById('voices').scrollIntoView()};
+ try{
+  const {client}=await accountRequest('client');
+  if(!client){location.replace(host+'/login'+(fromComments?'?from=comments':''));return}
+  const sdk=document.createElement('script');
+  sdk.src='https://accounts.google.com/gsi/client?hl=ko';sdk.async=true;
+  await new Promise((resolve,reject)=>{sdk.onload=resolve;sdk.onerror=reject;document.head.append(sdk)});
+  google.accounts.id.initialize({client_id:client,auto_select:false,callback:r=>identify(r.credential)});
+  google.accounts.id.renderButton(signIn,{theme:'outline',size:'large',text:'continue_with',shape:'pill',locale:'ko'});
+  authMsg.textContent='';
+ }catch{authMsg.textContent='Google 로그인 화면을 열지 못했어요. 브라우저에서 다시 시도해 주세요.'}
+}
 async function update(input){
  if(model.lock)return;
  model.lock=true;enable();info('');
  const ctl=new AbortController(),limit=setTimeout(()=>ctl.abort(),15000);
  try{
-  const response=await fetch(base+'/api/comments',{method:'POST',credentials:external?'omit':'same-origin',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...input,key,member:nick.readOnly,nickname:nick.readOnly?nick.value:undefined}),signal:ctl.signal});
+  const response=await fetch(base+'/api/comments',{method:'POST',credentials:external?'omit':'same-origin',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...input,key,credential,member:nick.readOnly,nickname:nick.readOnly?nick.value:undefined}),signal:ctl.signal});
   const res=await response.json();
+  if(response.status===401&&external){askAgain();return}
   cool(res.wait);
   if(res.error){info(res.error);if(input.action==='post')notice.scrollIntoView({block:'nearest'});return}
   if(!response.ok||!Array.isArray(res.notes))throw Error();
@@ -277,7 +375,7 @@ async function update(input){
   if(!model.loaded)list.replaceChildren();
   info('연결을 확인한 뒤 새로고침해 주세요. ');
   if(external){const link=make('a','','댓글창 따로 열기');link.href=host+'/';link.target='_blank';link.rel='noopener noreferrer';notice.append(link)}
- }finally{clearTimeout(limit);model.lock=false;enable()}
+ }finally{clearTimeout(limit);model.lock=false;enable();if(model.refreshAfterLogin){model.refreshAfterLogin=false;update({action:"list"})}}
 }
 $('form').onsubmit=ev=>{
  ev.preventDefault();
@@ -289,6 +387,8 @@ $('form').onsubmit=ev=>{
 for(const [k,i] of [['newest',0],['best',1]])$(k).onclick=()=>{model.sort=i;model.limit=15;if(model.loaded)draw()};
 $('refresh').onclick=()=>update({action:'list'});
 if(!external)$('admin').href='/manage';
+if(nick.readOnly)$('admin').hidden=true;
+googleLogin();
 if(external&&'IntersectionObserver' in window){
  const watcher=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){watcher.disconnect();if(!model.loaded)update({action:'list'})}},{rootMargin:'400px'});
  watcher.observe(document.getElementById('voices'));
